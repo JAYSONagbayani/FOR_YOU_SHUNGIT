@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden; /* Para hindi mag-scroll pag nag-full screen */
+}
+
+/* CARD DESIGN */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    width: 300px;
+    animation: fadeIn 1s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTON STYLE */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #ccc;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* FULLSCREEN BOUQUET */
+#bouquet {
+    display: none;
+    position: fixed; /* Ginawang fixed para maging full screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgb(228, 143, 178); /* Or keep the gradient if you prefer */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* Para mapaibabaw sa lahat */
+    animation: popUp 0.8s ease;
+}
+
+#bouquet img {
+    max-width: 80%;
+    max-height: 60vh;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#bouquet h3 {
+    font-size: 2rem;
+    color: #ff4d6d;
+    margin-top: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#message {
+    font-weight: bold;
+    color: #555;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="mainCard">
+    <h2>Do you want a bouquet? 🌸</h2>
+
+    <button class="yes" onclick="showBouquet()">Yes</button>
+    <button class="no" onclick="sayNo()">No</button>
+
+    <p id="message"></p>
+</div>
+
+<div id="bouquet">
+    <img src="https://i.pinimg.com/736x/8b/c0/d6/8bc0d6ab815d0c8119a947a933e07c8e.jpg">
+    <h3>For you, Pretty Chi 💐</h3>
+    <button onclick="closeBouquet()" style="background:#c763b6; font-size:12px;">Close</button>
+</div>
+
+<script>
+function showBouquet() {
+    // Pinapakita yung bouquet div at ginagawang flexbox para centered
+    document.getElementById("bouquet").style.display = "flex";
+}
+
+function sayNo() {
+    // Pinapalitan yung text ng message p
+    document.getElementById("message").innerText = "so sad 🥺";
+}
+
+function closeBouquet() {
+    // Optional: Para mabalik sa card
+    document.getElementById("bouquet").style.display = "none";
+}
+</script>
+
+</body>
+</html>
